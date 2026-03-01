@@ -1,0 +1,20 @@
+{
+  "name": "@backbeat/platform",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && cp src/platform.sql dist/platform.sql",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@backbeat/cadence": "0.1.0",
+    "@backbeat/core": "0.1.0",
+    "@backbeat/knock": "0.1.0",
+    "@fastify/static": "^11.0.0",
+    "fastify": "^5.12.8",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  }
+}
