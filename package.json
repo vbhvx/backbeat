@@ -1,0 +1,52 @@
+{
+  "name": "backbeat",
+  "version": "0.1.0",
+  "private": true,
+  "description": "P5 reliable delivery platform on Postgres: job queue (Backbeat), signed webhooks (Knock), workflow engine (Cadence)",
+  "type": "module",
+  "workspaces": [
+    "packages/core",
+    "packages/knock",
+    "packages/riff",
+    "packages/railyard",
+    "packages/cadence",
+    "apps/platform",
+    "apps/web"
+  ],
+  "scripts": {
+    "build:libs": "npm run build -w @backbeat/core && npm run build -w @backbeat/knock && npm run build -w @backbeat/cadence && npm run build -w @backbeat/riff && npm run build -w @backbeat/railyard",
+    "build": "npm run build:libs && npm run build -w @backbeat/platform && npm run build -w @backbeat/web",
+    "typecheck": "npm run build:libs && npm run typecheck --workspaces --if-present",
+    "test": "npm run build:libs && npm test --workspaces --if-present",
+    "api": "node --import tsx apps/platform/src/api.ts",
+    "worker": "node --import tsx apps/platform/src/worker.ts",
+    "demo": "node --import tsx apps/platform/src/demo/seed.ts",
+    "migrate": "node --import tsx apps/platform/src/migrate.ts",
+    "bench": "node --import tsx bench/bench.ts",
+    "drill:worker-kill": "node --import tsx scripts/drills/worker-kill.ts",
+    "drill:api-kill": "node --import tsx scripts/drills/api-kill.ts",
+    "drill:pg-restart": "node --import tsx scripts/drills/pg-restart.ts",
+    "drill:webhook": "node --import tsx scripts/drills/webhook.ts",
+    "drill:workflow": "node --import tsx scripts/drills/workflow-kill.ts",
+    "drill:all": "npm run drill:worker-kill && npm run drill:api-kill && npm run drill:pg-restart && npm run drill:webhook && npm run drill:workflow",
+    "pg:up": "bash scripts/pg-local.sh start",
+    "pg:down": "bash scripts/pg-local.sh stop",
+    "lint": "eslint ."
+  },
+  "engines": {
+    "node": ">=20.11"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@types/node": "^22.20.7",
+    "@types/pg": "^8.23.1",
+    "eslint": "^9.39.5",
+    "fast-check": "^4.11.0",
+    "pg": "^8.23.1",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.79.0",
+    "vitest": "^5.1.2"
+  }
+}
