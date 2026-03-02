@@ -1,0 +1,107 @@
+{
+  "drill": "pg-restart",
+  "at": "2026-12-09T08:58:29.812Z",
+  "ok": true,
+  "setup": {
+    "restarts": 2,
+    "stopMode": "immediate (crash, WAL recovery)",
+    "downMs": 3000,
+    "api": 1,
+    "workers": 3,
+    "clients": 8
+  },
+  "observed": {
+    "requests": 6121,
+    "clientRetries": 240,
+    "restarts": [
+      {
+        "stoppedAt": "2026-12-09T08:58:14.590Z",
+        "downMs": 3000,
+        "firstSuccessAfterStartMs": 1216
+      },
+      {
+        "stoppedAt": "2026-12-09T08:58:22.342Z",
+        "downMs": 3000,
+        "firstSuccessAfterStartMs": 1823
+      }
+    ],
+    "connectionErrorsLoggedByProcesses": 447,
+    "drainAfterLoadMs": 208,
+    "jobs": 5257,
+    "events": 616,
+    "runs": 248
+  },
+  "checks": [
+    {
+      "name": "API and all workers survived both restarts (no crash)",
+      "ok": true,
+      "detail": 4
+    },
+    {
+      "name": "every acknowledged job exists",
+      "ok": true,
+      "detail": {
+        "acked": 5257,
+        "found": 5257
+      }
+    },
+    {
+      "name": "every job succeeded (none lost, none dead)",
+      "ok": true,
+      "detail": [
+        {
+          "state": "succeeded",
+          "n": 5257
+        }
+      ]
+    },
+    {
+      "name": "every webhook delivered",
+      "ok": true,
+      "detail": [
+        {
+          "state": "succeeded",
+          "n": 616
+        }
+      ]
+    },
+    {
+      "name": "receiver processed each event exactly once",
+      "ok": true,
+      "detail": {
+        "inbox": 616,
+        "events": 616
+      }
+    },
+    {
+      "name": "every workflow run succeeded",
+      "ok": true,
+      "detail": [
+        {
+          "state": "succeeded",
+          "n": 248
+        }
+      ]
+    },
+    {
+      "name": "every job completed at most once (one succeeded attempt)",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "no job exceeded max_attempts",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "lease held iff running",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "a job's attempts never overlapped, except after a lease expiry",
+      "ok": true,
+      "detail": 0
+    }
+  ]
+}

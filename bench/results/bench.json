@@ -1,0 +1,169 @@
+{
+  "setup": {
+    "at": "2026-12-09T08:42:11.554Z",
+    "machine": "Apple M5 (10 cores), 16 GB, darwin 27.0.0",
+    "node": "v26.12.1",
+    "postgres": "PostgreSQL 16.15 (Homebrew) on aarch64-apple-darwin27.0.0",
+    "postgresConfig": {
+      "fsync": "on",
+      "synchronous_commit": "on",
+      "wal_sync_method": "open_datasync",
+      "shared_buffers": "128MB",
+      "max_connections": "200",
+      "connection": "unix socket, same machine"
+    },
+    "note": "Benchmark client, workers and Postgres share one laptop; workers run in the benchmark process."
+  },
+  "results": {
+    "enqueue": {
+      "singleRowJobsPerSec": 26840,
+      "singleRowConcurrency": 16,
+      "singleRowLatencyMs": {
+        "p50": 0.5,
+        "p99": 1.4
+      },
+      "batchedJobsPerSec": 127628,
+      "batchSize": 1000,
+      "jobs": {
+        "single": 20000,
+        "batched": 200000
+      }
+    },
+    "claimComplete": [
+      {
+        "workers": 1,
+        "concurrency": 32,
+        "batch": 32,
+        "minClaim": 1,
+        "jobs": 50000,
+        "jobsPerSec": 2194
+      },
+      {
+        "workers": 1,
+        "concurrency": 32,
+        "batch": 32,
+        "minClaim": 16,
+        "jobs": 50000,
+        "jobsPerSec": 2404
+      },
+      {
+        "workers": 4,
+        "concurrency": 32,
+        "batch": 32,
+        "minClaim": 1,
+        "jobs": 50000,
+        "jobsPerSec": 6414
+      },
+      {
+        "workers": 4,
+        "concurrency": 32,
+        "batch": 32,
+        "minClaim": 16,
+        "jobs": 50000,
+        "jobsPerSec": 5895
+      },
+      {
+        "workers": 4,
+        "concurrency": 64,
+        "batch": 64,
+        "minClaim": 32,
+        "jobs": 50000,
+        "jobsPerSec": 12538
+      },
+      {
+        "rawLoop": "claim 100, complete in parallel",
+        "jobs": 20000,
+        "jobsPerSec": 12449
+      }
+    ],
+    "latency": [
+      {
+        "rate": 200,
+        "seconds": 10,
+        "pollMs": 50,
+        "enqueueToStartMs": {
+          "p50": 23.7,
+          "p95": 48.1,
+          "p99": 50.5
+        },
+        "enqueueToDoneMs": {
+          "p50": 25.4,
+          "p95": 49.9,
+          "p99": 52.1
+        }
+      },
+      {
+        "rate": 200,
+        "seconds": 10,
+        "pollMs": 200,
+        "enqueueToStartMs": {
+          "p50": 100.1,
+          "p95": 189.9,
+          "p99": 198.5
+        },
+        "enqueueToDoneMs": {
+          "p50": 101.2,
+          "p95": 192.8,
+          "p99": 201.4
+        }
+      }
+    ],
+    "http": {
+      "endpoint": "POST /v1/jobs (idempotency key, bearer auth, zod validation)",
+      "runs": [
+        {
+          "concurrency": 1,
+          "requests": 2000,
+          "requestsPerSec": 4886,
+          "latencyMs": {
+            "p50": 0.2,
+            "p95": 0.3,
+            "p99": 0.7
+          }
+        },
+        {
+          "concurrency": 16,
+          "requests": 10000,
+          "requestsPerSec": 12709,
+          "latencyMs": {
+            "p50": 1.1,
+            "p95": 2.3,
+            "p99": 2.9
+          }
+        },
+        {
+          "concurrency": 64,
+          "requests": 10000,
+          "requestsPerSec": 12326,
+          "latencyMs": {
+            "p50": 4.7,
+            "p95": 7.3,
+            "p99": 12.6
+          }
+        }
+      ]
+    },
+    "knock": {
+      "deliveries": 5000,
+      "workerConcurrency": 64,
+      "deliveriesPerSec": 8095,
+      "httpAttemptMs": {
+        "p50": 1,
+        "p99": 17
+      },
+      "received": 5000,
+      "note": "backlog drained from a standing start; includes signing, HTTP POST and attempt logging"
+    },
+    "cadence": {
+      "runs": 1000,
+      "stepsPerRun": 4,
+      "workerConcurrency": 32,
+      "runsPerSec": 1377,
+      "stepsPerSec": 5508,
+      "runStartToDoneMs": {
+        "p50": 557.9,
+        "p99": 576.5
+      }
+    }
+  }
+}

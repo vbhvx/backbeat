@@ -1,0 +1,98 @@
+{
+  "drill": "workflow",
+  "at": "2026-12-09T09:02:47.120Z",
+  "ok": true,
+  "setup": {
+    "runs": 150,
+    "workflow": "drill-chain (a → b → c, 300 ms per step)",
+    "workers": 3,
+    "concurrencyPerWorker": 16,
+    "kills": 10,
+    "killEveryMs": 800,
+    "stepVisibilityMs": 2000
+  },
+  "observed": {
+    "elapsedMs": 9559,
+    "drainAfterLastKillMs": 0,
+    "stepsInFlightOnKilledWorkers": [
+      16,
+      16,
+      16,
+      5,
+      13,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "stepExecutionsHistogram": [
+      {
+        "executions": 1,
+        "n": 397
+      },
+      {
+        "executions": 2,
+        "n": 41
+      },
+      {
+        "executions": 3,
+        "n": 12
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "all 150 runs succeeded",
+      "ok": true,
+      "detail": [
+        {
+          "state": "succeeded",
+          "n": 150
+        }
+      ]
+    },
+    {
+      "name": "every step succeeded with exactly one stored output",
+      "ok": true,
+      "detail": 450
+    },
+    {
+      "name": "a step re-ran only after its worker died (lease expired)",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "no step started before its dependency succeeded",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "workers really died mid-step",
+      "ok": true,
+      "detail": {
+        "reexecutedSteps": 53
+      }
+    },
+    {
+      "name": "every job completed at most once (one succeeded attempt)",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "no job exceeded max_attempts",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "lease held iff running",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "a job's attempts never overlapped, except after a lease expiry",
+      "ok": true,
+      "detail": 0
+    }
+  ]
+}

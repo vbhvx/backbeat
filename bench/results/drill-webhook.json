@@ -1,0 +1,191 @@
+{
+  "drill": "webhook",
+  "at": "2026-12-09T09:03:28.640Z",
+  "ok": true,
+  "setup": {
+    "events": 200,
+    "endpoints": {
+      "slow": {
+        "timeoutMs": 1000,
+        "maxAttempts": 15,
+        "backoff": {
+          "kind": "exponential",
+          "baseMs": 200,
+          "capMs": 2000,
+          "jitter": "full"
+        }
+      },
+      "flaky": {
+        "maxAttempts": 25,
+        "backoff": {
+          "kind": "exponential",
+          "baseMs": 100,
+          "capMs": 1000,
+          "jitter": "full"
+        }
+      },
+      "outage": {
+        "maxAttempts": 25,
+        "timeoutMs": 1000,
+        "backoff": {
+          "kind": "exponential",
+          "baseMs": 300,
+          "capMs": 2000,
+          "jitter": "equal"
+        }
+      },
+      "dead": {
+        "maxAttempts": 3,
+        "backoff": {
+          "kind": "fixed",
+          "baseMs": 100,
+          "capMs": 100,
+          "jitter": "none"
+        }
+      }
+    },
+    "workers": 2,
+    "workerKilledAtMs": 1500,
+    "outageMs": 8000
+  },
+  "observed": {
+    "elapsedMs": 24349,
+    "outageUpAtMs": 8000,
+    "drainAfterReplayMs": 16203,
+    "attemptsByEndpoint": {
+      "slow": {
+        "endpoint_id": "ep_3i8wyHGO4i7RCTyH",
+        "n": 450,
+        "timeouts": 250,
+        "http5xx": 0,
+        "connfail": 0
+      },
+      "flaky": {
+        "endpoint_id": "ep_7vixLj6exESw2O7V",
+        "n": 630,
+        "timeouts": 0,
+        "http5xx": 430,
+        "connfail": 0
+      },
+      "outage": {
+        "endpoint_id": "ep_P4AhUyGZiDfac1Ht",
+        "n": 1436,
+        "timeouts": 0,
+        "http5xx": 0,
+        "connfail": 1236
+      },
+      "dead": {
+        "endpoint_id": "ep_g4KoqJvqrFoaejoI",
+        "n": 800,
+        "timeouts": 0,
+        "http5xx": 600,
+        "connfail": 0
+      }
+    },
+    "receiverRequests": {
+      "slow": 482,
+      "flaky": 630,
+      "outage": 200,
+      "dead": 800
+    },
+    "slowEndpointEventToDeliveredMs": {
+      "p50": 3386,
+      "p99": 21661
+    }
+  },
+  "checks": [
+    {
+      "name": "slow: all 200 events applied exactly once",
+      "ok": true,
+      "detail": {
+        "unique": 200,
+        "effects": 200,
+        "requests": 482
+      }
+    },
+    {
+      "name": "flaky: all 200 events applied exactly once",
+      "ok": true,
+      "detail": {
+        "unique": 200,
+        "effects": 200,
+        "requests": 630
+      }
+    },
+    {
+      "name": "outage: all 200 events applied exactly once",
+      "ok": true,
+      "detail": {
+        "unique": 200,
+        "effects": 200,
+        "requests": 200
+      }
+    },
+    {
+      "name": "dead: all 200 events applied exactly once",
+      "ok": true,
+      "detail": {
+        "unique": 200,
+        "effects": 200,
+        "requests": 800
+      }
+    },
+    {
+      "name": "every request carried a valid, fresh signature (0 rejected)",
+      "ok": true,
+      "detail": {
+        "slow": {},
+        "flaky": {},
+        "outage": {},
+        "dead": {}
+      }
+    },
+    {
+      "name": "dead endpoint: every delivery dead after exactly 3 attempts, never more than 3 requests per event",
+      "ok": true,
+      "detail": {
+        "deadAttempts": [
+          {
+            "attempts": 3,
+            "n": 200
+          }
+        ],
+        "deadRequestsBeforeFix": 600
+      }
+    },
+    {
+      "name": "replay delivered every dead-lettered event",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "name": "slow endpoint really timed out and was retried",
+      "ok": true,
+      "detail": {
+        "endpoint_id": "ep_3i8wyHGO4i7RCTyH",
+        "n": 450,
+        "timeouts": 250,
+        "http5xx": 0,
+        "connfail": 0
+      }
+    },
+    {
+      "name": "flaky endpoint really sent duplicates (lost acks) that dedupe absorbed",
+      "ok": true,
+      "detail": {
+        "requests": 630
+      }
+    },
+    {
+      "name": "outage endpoint really refused connections, then caught up",
+      "ok": true,
+      "detail": {
+        "endpoint_id": "ep_P4AhUyGZiDfac1Ht",
+        "n": 1436,
+        "timeouts": 0,
+        "http5xx": 0,
+        "connfail": 1236
+      }
+    }
+  ]
+}

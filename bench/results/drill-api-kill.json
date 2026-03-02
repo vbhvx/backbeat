@@ -1,0 +1,67 @@
+{
+  "drill": "api-kill",
+  "at": "2026-12-09T08:58:11.120Z",
+  "ok": true,
+  "setup": {
+    "clients": 16,
+    "kills": 6,
+    "restart": "immediately after SIGKILL",
+    "retryPolicy": "same idempotency key / event id until 2xx"
+  },
+  "observed": {
+    "requests": 142498,
+    "networkErrors": 252,
+    "serverErrors": 0,
+    "created201": 142202,
+    "replayed200AfterError": 44,
+    "replayed200": 44,
+    "acknowledged": 142246,
+    "jobsInDb": 121669,
+    "eventsInDb": 20577,
+    "apiRestartMs": [
+      211,
+      212,
+      208,
+      207,
+      209,
+      207
+    ]
+  },
+  "checks": [
+    {
+      "name": "every request was eventually acknowledged",
+      "ok": true,
+      "detail": {
+        "acked": 142246,
+        "sent": 142246
+      }
+    },
+    {
+      "name": "INV-7: every acknowledged job/event is in the database",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "INV-6: no idempotency key produced two jobs",
+      "ok": true,
+      "detail": {
+        "dup": 0,
+        "jobs": 121669,
+        "keys": 121669
+      }
+    },
+    {
+      "name": "INV-14: every event has exactly one delivery and one delivery job",
+      "ok": true,
+      "detail": {
+        "events": 20577,
+        "deliveryJobs": 20577
+      }
+    },
+    {
+      "name": "some requests really were cut off mid-flight",
+      "ok": true,
+      "detail": 252
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "drill": "worker-kill",
+  "at": "2026-12-09T08:57:25.886Z",
+  "ok": true,
+  "setup": {
+    "jobs": 3000,
+    "workers": 4,
+    "concurrencyPerWorker": 8,
+    "visibilityMs": 2000,
+    "killEveryMs": 700,
+    "kills": 10
+  },
+  "observed": {
+    "elapsedMs": 11242,
+    "drainAfterLastKillMs": 2842,
+    "jobsInFlightOnKilledWorkers": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "jobsRedelivered": 80,
+    "handlerRuns": 3080,
+    "duplicateRuns": 80,
+    "crashedAttemptReapedAfterMs": {
+      "p50": 2004,
+      "max": 2016
+    },
+    "reapedJobQueuedBeforeReclaimMs": {
+      "p50": 4289,
+      "max": 7989
+    }
+  },
+  "checks": [
+    {
+      "name": "all 3000 jobs succeeded (none lost, none dead)",
+      "ok": true,
+      "detail": [
+        {
+          "state": "succeeded",
+          "n": 3000
+        }
+      ]
+    },
+    {
+      "name": "every job's handler ran at least once (at-least-once)",
+      "ok": true,
+      "detail": {
+        "jobs": 3000,
+        "runs": 3080
+      }
+    },
+    {
+      "name": "every re-execution is explained by a killed worker's expired lease",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "every job completed at most once (one succeeded attempt)",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "no job exceeded max_attempts",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "lease held iff running",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "a job's attempts never overlapped, except after a lease expiry",
+      "ok": true,
+      "detail": 0
+    }
+  ]
+}
