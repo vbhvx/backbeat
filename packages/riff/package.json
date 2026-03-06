@@ -1,0 +1,17 @@
+{
+  "name": "@backbeat/riff",
+  "version": "0.1.0",
+  "description": "Riff: partitioned append-only log broker with consumer groups, committed offsets and rebalancing",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "files": ["dist", "README.md"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node -e \"for (const f of require('fs').readdirSync('src')) if (f.endsWith('.sql')) require('fs').cpSync('src/'+f,'dist/'+f)\"",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": { "@backbeat/core": "0.1.0", "pg": "^8.23.1" },
+  "license": "MIT"
+}
